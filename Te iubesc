@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentru Iubita Mea ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Setările generale de design */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3c6 100%);
+            color: #333;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Inimioarele plutitoare */
+        .heart {
+            position: fixed;
+            font-size: 1.5rem;
+            color: #ff4d6d;
+            animation: floatUp 4s linear infinite;
+            z-index: 0;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Containerul principal care ține tot conținutul */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #c9184a;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #590d22;
+            margin-bottom: 30px;
+        }
+
+        /* Secțiunea Cronometru */
+        .timer-container {
+            background: #fff0f3;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border: 2px dashed #ffb3c6;
+        }
+
+        .timer-container h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #c9184a;
+            font-size: 2.5rem;
+            margin-top: 0;
+        }
+
+        #timer {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #ff4d6d;
+        }
+
+        .time-box {
+            background: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-width: 60px;
+        }
+
+        .time-label {
+            display: block;
+            font-size: 0.9rem;
+            color: #888;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* Generatorul de motive */
+        .reasons-container {
+            margin: 30px 0;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        button:hover {
+            background: #c9184a;
+            transform: scale(1.05);
+        }
+
+        #reason-text {
+            margin-top: 20px;
+            font-size: 1.3rem;
+            font-style: italic;
+            color: #590d22;
+            min-height: 50px;
+            font-weight: 600;
+        }
+
+        /* Galeria foto */
+        .gallery-container {
+            margin-top: 40px;
+        }
+        
+        .gallery-container h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #c9184a;
+        }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .photo-placeholder {
+            width: 200px;
+            height: 200px;
+            background: #ffe6e6;
+            border: 3px solid white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff4d6d;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: transform 0.3s;
+        }
+
+        .photo-placeholder:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 2;
+        }
+
+        /* Secțiunea Audio */
+        .audio-container {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ffb3c6;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Te Iubesc la Nebunie! ❤️</h1>
+        <p class="subtitle">Ești cel mai frumos cadou pe care mi l-a oferit viața.</p>
+
+        <div class="timer-container">
+            <h2>Povestea noastră a început acum...</h2>
+            <div id="timer">
+                <div class="time-box"><span id="days">0</span><span class="time-label">Zile</span></div>
+                <div class="time-box"><span id="hours">0</span><span class="time-label">Ore</span></div>
+                <div class="time-box"><span id="minutes">0</span><span class="time-label">Minute</span></div>
+                <div class="time-box"><span id="seconds">0</span><span class="time-label">Secunde</span></div>
+            </div>
+        </div>
+
+        <div class="reasons-container">
+            <button onclick="generateReason()">Apasă aici pentru o surpriză 💌</button>
+            <p id="reason-text">... aștept să apeși butonul ...</p>
+        </div>
+
+        <div class="gallery-container">
+            <h3>Amintirile Noastre Preferate</h3>
+            <p style="font-size: 0.9rem; color: #888;">(Aici vei pune pozele cu voi doi)</p>
+            <div class="gallery">
+                <div class="photo-placeholder">Imagine 1</div>
+                <div class="photo-placeholder">Imagine 2</div>
+                <div class="photo-placeholder">Imagine 3</div>
+            </div>
+        </div>
+
+        <div class="audio-container">
+            <p><strong>Melodia noastră 🎵</strong></p>
+            <audio controls>
+                <source src="melodia_voastra.mp3" type="audio/mpeg">
+                Browserul tău nu suportă elementul audio.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. SCRIPT PENTRU CRONOMETRU ---
+        // Data setată de tine: 15 Decembrie 2024, ora 22:29
+        // Atenție: În JavaScript luna decembrie este luna 11 (încep de la 0 pentru Ianuarie)
+        const startDate = new Date(2024, 11, 15, 22, 29, 0).getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const difference = now - startDate;
+
+            // Calculăm timpul
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            // Dacă data încă nu a venit (în caz că verifici înainte)
+            if (difference < 0) {
+                document.getElementById("timer").innerHTML = "Așteptăm momentul magic...";
+                return;
+            }
+
+            // Afișăm pe ecran
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            document.getElementById("seconds").innerText = seconds;
+        }
+
+        // Actualizăm la fiecare secundă
+        setInterval(updateTimer, 1000);
+        updateTimer(); // Rulăm imediat ca să nu existe întârziere
+
+        // --- 2. SCRIPT PENTRU MOTIVELE PENTRU CARE O IUBEȘTI ---
+        const reasons = [
+            "Pentru zâmbetul tău care îmi luminează ziua.",
+            "Pentru modul în care mă faci să mă simt când mă ții de mână.",
+            "Pentru că ești cel mai bun prieten al meu și iubita mea în același timp.",
+            "Pentru felul în care mă privești.",
+            "Pentru că mă accepți fix așa cum sunt.",
+            "Pentru că fiecare zi cu tine este o aventură.",
+            "Pentru îmbrățișările tale calde.",
+            "Pentru că îmi dai un motiv să fiu o versiune mai bună a mea.",
+            "Pentru vocea ta care mă liniștește instantaneu.",
+            "Pur și simplu pentru că ești tu. Unică și perfectă pentru mine."
+        ];
+
+        function generateReason() {
+            const randomIndex = Math.floor(Math.random() * reasons.length);
+            const reasonElement = document.getElementById("reason-text");
+            reasonElement.style.opacity = 0; // Efect de dispariție
+            
+            setTimeout(() => {
+                reasonElement.innerText = `„${reasons[randomIndex]}”`;
+                reasonElement.style.opacity = 1; // Efect de apariție
+                createHeart(); // Generăm câteva inimi la fiecare apăsare
+                createHeart();
+            }, 300);
+        }
+
+        // --- 3. SCRIPT PENTRU INIMIOARE PLUTITOARE ---
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+            
+            // Poziție de start aleatorie pe orizontală
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 2) + "s"; // Între 2 și 5 secunde
+            
+            document.body.appendChild(heart);
+
+            // Ștergem inima după ce iese din ecran ca să nu se blocheze browserul
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Creăm o inimioară o dată la 500ms
+        setInterval(createHeart, 800);
+    </script>
+</body>
+</html>
